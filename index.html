@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapScrub</title>
+  <meta name="description" content="SnapScrub hides emails, phone numbers, card numbers, keys and faces in screenshots, right in your browser. Images are never uploaded.">
+  <meta name="theme-color" content="#0e0f1a">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="icons/icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>SnapScrub</h1>
+        <p class="tagline">Share screenshots, not secrets.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="privacy-pill" title="Your image is processed by your browser and never uploaded.">🔒 Image never leaves your device</span>
+      <button id="theme-toggle" class="btn ghost" type="button">☀️ Light</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" aria-label="Controls">
+      <section class="card">
+        <h2>Find automatically</h2>
+        <div id="rules" class="rules"></div>
+        <label class="field">
+          <span>Also hide these words <span class="muted">(comma-separated)</span></span>
+          <input id="custom-words" class="input" type="text" placeholder="e.g. your name, company" autocomplete="off">
+        </label>
+        <label class="check">
+          <input id="faces" type="checkbox">
+          <span>Faces <span class="badge">beta</span></span>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Cover style</h2>
+        <div class="segmented" role="radiogroup" aria-label="Cover style">
+          <button type="button" role="radio" data-style="box" aria-checked="true" class="active">■ Black box</button>
+          <button type="button" role="radio" data-style="pixelate" aria-checked="false">▦ Pixelate</button>
+          <button type="button" role="radio" data-style="blur" aria-checked="false">◌ Blur</button>
+        </div>
+        <p id="style-note" class="muted small">Black boxes are the safest. Nothing underneath can be recovered.</p>
+      </section>
+
+      <section class="card grow">
+        <h2>Hidden items <span id="found-count" class="count">0</span></h2>
+        <ul id="found-list" class="found-list"></ul>
+        <p class="muted small">Missed something? <strong>Drag on the image</strong> to cover it. Click a box and press <kbd>Delete</kbd> to remove it.</p>
+      </section>
+
+      <section class="card actions">
+        <button id="download" class="btn primary" type="button" disabled>⬇ Download clean image</button>
+        <button id="copy" class="btn" type="button" disabled>📋 Copy image</button>
+        <button id="compare" class="btn" type="button" disabled title="Press and hold to see the original">👁 Hold to see original</button>
+        <button id="new-image" class="btn ghost" type="button" disabled>↺ New image</button>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="Image">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Add a screenshot: drop it here, paste it, or press Enter to browse">
+        <div class="dz-icon" aria-hidden="true">🧽</div>
+        <h2>Drop a screenshot here</h2>
+        <p>or <strong>paste it</strong> with <kbd>Ctrl</kbd> + <kbd>V</kbd>, or <span class="link">browse</span></p>
+        <ul class="dz-points">
+          <li>Finds emails, phone numbers, card numbers, CNIC numbers, IBANs, IP addresses and API keys</li>
+          <li>Covers them with one click, then you download a clean copy</li>
+          <li>Your image is processed on this device and never uploaded</li>
+        </ul>
+        <input id="file-input" type="file" accept="image/*" hidden>
+      </div>
+
+      <div id="status" class="status" hidden role="status" aria-live="polite">
+        <div class="status-row"><span id="status-text">Reading text…</span><span id="status-pct" class="muted"></span></div>
+        <div class="progress"><div id="status-bar"></div></div>
+      </div>
+
+      <div id="canvas-wrap" class="canvas-wrap" hidden>
+        <canvas id="view" aria-label="Your screenshot with sensitive parts covered"></canvas>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">SnapScrub reads your screenshot inside this browser tab. The image is never uploaded.</footer>
+  <div id="drop-overlay" class="drop-overlay" aria-hidden="true"><div>Drop to scrub</div></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="js/patterns.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/faces.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

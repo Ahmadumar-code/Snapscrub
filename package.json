@@ -1,0 +1,12 @@
+{
+  "name": "snapscrub",
+  "version": "1.0.0",
+  "description": "Hide emails, phone numbers, card numbers, keys and faces in screenshots, in your browser.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check js/patterns.js && node --check js/ocr.js && node --check js/faces.js && node --check js/editor.js && node --check js/app.js"
+  },
+  "engines": { "node": ">=20" }
+}
