@@ -8,11 +8,11 @@
 
 SnapScrub finds and hides emails, phone numbers, card numbers, ID numbers, API keys and faces in your screenshots, right in your browser. Your image is never uploaded.
 
-[![Tests](https://github.com/Ahmadumar-code/snapscrub/actions/workflows/tests.yml/badge.svg)](https://github.com/Ahmadumar-code/snapscrub/actions/workflows/tests.yml)
-[![Live demo](https://img.shields.io/badge/live%20demo-online-818cf8)](https://ahmadumar-code.github.io/snapscrub/)
+[![Tests](https://github.com/Ahmadumar-code/Snapscrub/actions/workflows/tests.yml/badge.svg)](https://github.com/Ahmadumar-code/Snapscrub/actions/workflows/tests.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-online-818cf8)](https://ahmadumar-code.github.io/Snapscrub/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Try it live →](https://ahmadumar-code.github.io/snapscrub/)**
+**[Try it live →](https://ahmadumar-code.github.io/Snapscrub/)**
 
 <img src="docs/screenshot.png" alt="SnapScrub hiding an email, phone, card, CNIC, IP address and API key in a support ticket" width="900">
 
@@ -51,8 +51,8 @@ SnapScrub finds and hides emails, phone numbers, card numbers, ID numbers, API k
 ## Run it locally
 
 ```bash
-git clone https://github.com/Ahmadumar-code/snapscrub.git
-cd snapscrub
+git clone https://github.com/Ahmadumar-code/Snapscrub.git
+cd Snapscrub
 # open index.html in Chrome, Edge or Firefox (needs internet the first time to load the OCR engine)
 ```
 
